@@ -4,50 +4,24 @@ title: MikeVas Keeper Privacy Policy
 
 # MikeVas Keeper Privacy Policy
 
-**Effective date: September 25, 2026**
+**Effective date: November 10, 2026**
 
-MikeVas Keeper is a local-first browser extension that retrieves login credentials through a locally installed MikeVas Keeper service and Keeper Commander.
+MikeVas Keeper is a local-first browser add-on. The common MikeVas Connect runtime owns native vault access through Keeper Commander. Keeper's service handles normal account requests; optional organization diagnostics are described separately below.
 
-## Data handled by the extension
+## Credential handling and storage
 
-To provide user-requested credential autofill, the extension handles:
+User-requested filling uses the active page URL/hostname, selected Keeper record identity and the requested fields. It does not automatically submit login forms. Account login and MFA are handled in the Connect desktop. Credentials are held temporarily in a bounded RAM cache and cleared on expiry, logout, authentication failure, service stop or explicit clearing as applicable. Passwords are not saved in browser extension storage, diagnostic events, GitHub or the clipboard by the fill feature.
 
-- the URL and hostname of the active browser tab;
-- Keeper record identifiers and non-secret record metadata;
-- usernames and passwords retrieved for the selected Keeper record.
+Non-secret appearance/preferences, preferred record identifiers, normalized site matching metadata, counters and installation/profile identity may be stored locally. Forgetting a preferred record does not delete the vault record. Logout does not sign out websites that already hold their own session. The OS user controls local application data and any exports.
 
-This information is used only to identify the appropriate Keeper record and fill the active page after an explicit user action. The extension does not automatically submit login forms.
+## Connect presence and optional diagnostic delivery
 
-## Storage and retention
+The local Connect native channel receives fixed product/browser states, an opaque profile identifier and the version/build identity loaded by the add-on. A connected native channel is not proof of successful authentication, routing or synchronization. Browser/device labels and fixed connection/build summaries can be included in the configured organization server's device view.
 
-Usernames and passwords are not stored in browser extension storage, project files, diagnostic logs, GitHub, or the clipboard. Retrieved credentials are held temporarily in the local service's memory and are cleared on expiry, logout, authentication failure, service stop, explicit cache clearing, or record reset.
+Diagnostic delivery is optional and configured in Connect Settings → Tunnels with **Send diagnostic metadata to the server** and **Save diagnostic delivery**. It uses the configured HTTPS server and the same protected OS-user device token; it is not an advertising or developer analytics service. Fixed event categories, results, timings, build/state metadata and device/browser labels may be delivered. Passwords, MFA codes, vault field values, workspace contents and page response bodies are excluded from this diagnostic schema. Acknowledged Connect event history is retained for four days; pending events remain until acknowledged, within a bounded 16 MiB journal. Server event history is retained for 90 days. Diagnostic uploads require the optional logs:write device-token scope; an existing policy-only token does not gain that permission automatically. Local histories, pending delivery and server retention are separate. Turning delivery off does not erase already delivered history. Review exported diagnostics before sharing; exports or workspace recovery data may contain information beyond fixed delivery events.
 
-The extension may store non-secret preferences, normalized website metadata, Keeper record identifiers, counters, and timestamps on the user's device. URL query strings and fragments are removed before website metadata is stored. Users can clear this information by using the extension controls, removing the extension, or deleting the local application data.
+Use Activity and Settings → Tunnels to inspect pending/delivered/rejected counters and delivery errors. Delivered is retained local history, not a lifetime total. Do not post tokens, private hosts, unsanitized exports or personal data in public support issues. Public GitHub Help pages generate normal website requests handled by GitHub; no product credentials are added to Help links.
 
-## Network communication
+## User control and contact
 
-The extension communicates with the locally installed MikeVas Keeper service through the browser's native messaging interface. The local service communicates with Keeper services for authentication and vault operations. The developer does not operate an additional server that receives credentials or browsing information.
-
-## Data sharing and sale
-
-MikeVas Keeper does not sell user data. It does not use or transfer user data for advertising, creditworthiness, lending, or purposes unrelated to credential autofill. Information is not shared with the developer. Authentication and vault requests are sent only to Keeper services as required to provide the functionality requested by the user.
-
-## Diagnostics
-
-Diagnostic logs contain operation names, results, timing information, and safe error categories. They are designed not to contain passwords, MFA codes, usernames, full URLs with query data, or vault field values.
-
-## User control
-
-Users can log out, clear the in-memory credential cache, forget preferred records, stop the local service, uninstall the extension, and remove the local MikeVas Keeper application data.
-
-## Limited Use
-
-The use of information received from browser APIs complies with the Chrome Web Store User Data Policy, including the Limited Use requirements.
-
-## Changes
-
-Material changes to this policy will be published on this page with a revised effective date.
-
-## Contact
-
-Privacy or support questions can be submitted through the publisher contact information shown in the browser extension store listing.
+Users can log out, clear RAM cache, forget preferred records, disable optional delivery, stop Connect and uninstall the add-on. Revoking a Tunnels device token is separate from a Keeper account session. Removing local files does not delete copies already held by another service. Contact the publisher through the extension store listing for privacy/support questions. Material policy changes are published here with a revised effective date.
