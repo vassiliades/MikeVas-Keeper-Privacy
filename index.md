@@ -4,13 +4,13 @@ title: MikeVas Keeper Privacy Policy
 
 # MikeVas Keeper Privacy Policy
 
-**Effective date: November 10, 2026**
+**Effective date: December 15, 2026**
 
 MikeVas Keeper is a local-first browser add-on. The common MikeVas Connect runtime owns native vault access through Keeper Commander. Keeper's service handles normal account requests; optional organization diagnostics are described separately below.
 
 ## Credential handling and storage
 
-User-requested filling uses the active page URL/hostname, selected Keeper record identity and the requested fields. It does not automatically submit login forms. Account login and MFA are handled in the Connect desktop. Credentials are held temporarily in a bounded RAM cache and cleared on expiry, logout, authentication failure, service stop or explicit clearing as applicable. Passwords are not saved in browser extension storage, diagnostic events, GitHub or the clipboard by the fill feature.
+User-requested filling uses the active page URL/hostname, selected Keeper record identity and the requested fields. It does not automatically submit login forms. Account login and MFA are handled in the Connect desktop. Connect remembers the email of the last sign-in. Verification codes are never saved. The master password is not saved on Windows; on a Mac the user can choose to keep it for Touch ID, encrypted with a key of that Mac's Secure Enclave and opened only with a fingerprint. It is never sent to a server and can be deleted with Turn off Touch ID. Credentials are held temporarily in a bounded RAM cache and cleared on expiry, logout, authentication failure, service stop or explicit clearing as applicable. Passwords are not saved in browser extension storage, diagnostic events, GitHub or the clipboard by the fill feature.
 
 Non-secret appearance/preferences, preferred record identifiers, normalized site matching metadata, counters and installation/profile identity may be stored locally. Forgetting a preferred record does not delete the vault record. Logout does not sign out websites that already hold their own session. The OS user controls local application data and any exports.
 
